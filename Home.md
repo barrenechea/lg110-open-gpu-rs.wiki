@@ -97,14 +97,7 @@ The repository layout table is in the [repository README](https://github.com/bar
 
 **Open question, `UNVERIFIED`:** §2.1.3 of the same licence says "No Separation of Components": the parts of the SOFTWARE "may not be separated ... nor otherwise used separately from the other parts". This repository ships every data file of the package so that no part is separated, but Loongson has not confirmed this reading. [loongson-community/discussions#77](https://github.com/loongson-community/discussions/issues/77) asks Loongson for a separate-component permission. Loongson said in January 2025 it would look into it, and no answer is recorded there.
 
-**License map for the whole repository**:
-
-| Part | License |
-|---|---|
-| Mesa lg1xx / lg1xx_aco (src/userspace) | MIT |
-| Kernel gsgpu (src/kernel, vendor/kernel-gpl) | GPL-2.0 |
-| DDX xf86-video-loongson (bridge/ddx) | Public MIT |
-| firmware/ (lg100_cp.bin, lg200_cp.bin) | Loongson EULA (Linux Exception allows unmodified redistribution) |
+The license map for the whole repository is the [License section of the README](https://github.com/barrenechea/lg110-open-gpu#license).
 
 > This export **does not contain** any vendor closed-source userspace driver (.so) or other proprietary parts. The pre-export self-check gate (closed-source boundary H1/H2) scanned 5114 large files under src/bridge, with **0** proprietary sha hits.
 
@@ -132,7 +125,7 @@ The repository layout table is in the [repository README](https://github.com/bar
 
 [`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) contains build recipes and a command archive. A full build needs a LoongArch sysroot and a cross toolchain, which `build/recipes/dev-env/setup.sh` generates into `build/env`. The driver can be fully rebuilt from `src/` (including the 16 `lg1xx_aco` compiler units).
 
-`bash build/recipes/dev-env/setup.sh` builds the C reference environment on Ubuntu 26.04. `bash docs/verify.sh` runs the gates.
+The commands and their prerequisites are in the [Build and verify section of the README](https://github.com/barrenechea/lg110-open-gpu#build-and-verify).
 
 ## Export scope statement
 

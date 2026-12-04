@@ -95,14 +95,7 @@
 
 **未决问题，`UNVERIFIED`：** 同一许可的 §2.1.3 规定「No Separation of Components」：SOFTWARE 的组成部分 "may not be separated ... nor otherwise used separately from the other parts"。本仓发布该包的全部数据文件，以免拆分组成部分，但龙芯尚未确认这一理解。[loongson-community/discussions#77](https://github.com/loongson-community/discussions/issues/77) 已向龙芯申请单独组件许可。龙芯于 2025 年 1 月表示会研究，该讨论中尚无答复记录。
 
-**全仓许可地图**：
-
-| 件 | 许可 |
-|---|---|
-| Mesa lg1xx / lg1xx_aco（src/userspace） | MIT |
-| 内核 gsgpu（src/kernel, vendor/kernel-gpl） | GPL-2.0 |
-| DDX xf86-video-loongson（bridge/ddx） | 公共 MIT |
-| firmware/（lg100_cp.bin、lg200_cp.bin） | Loongson EULA（Linux Exception 允许未修改再分发） |
+全仓许可地图见仓库 [README 的 License 一节](https://github.com/barrenechea/lg110-open-gpu#license)（英文）。
 
 > 本导出**不含**任何厂商闭源用户态驱动（.so）与其余专有件；导出前自检门（闭源边界 H1/H2）对 src/bridge 下 5114 个大文件扫描，专有 sha 命中 **0**。
 
@@ -130,7 +123,7 @@
 
 [`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) 含编译配方与命令存档。完整构建需要 LoongArch sysroot 与交叉工具链，由 `build/recipes/dev-env/setup.sh` 生成到 `build/env`。从 `src/` 可完整重建驱动（含 `lg1xx_aco` 编译器单元 16 个）。
 
-`bash build/recipes/dev-env/setup.sh` 在 Ubuntu 26.04 上构建 C 参考环境。`bash docs/verify.sh` 运行全部门检查。
+命令及其前提条件见仓库 [README 的 Build and verify 一节](https://github.com/barrenechea/lg110-open-gpu#build-and-verify)（英文）。
 
 ## 导出范围声明
 
