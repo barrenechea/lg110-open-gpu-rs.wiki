@@ -127,7 +127,7 @@ The repository layout table is in the [repository README](https://github.com/bar
 
 ## Build
 
-[`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) contains build recipes and a command archive. A full build needs a LoongArch sysroot and a cross toolchain (the internal 16GB `build/env` is not part of this export). The driver can be fully rebuilt from `src/` (including the 16 `lg1xx_aco` compiler units).
+[`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) contains build recipes and a command archive. A full build needs a LoongArch sysroot and a cross toolchain, which `build/recipes/dev-env/setup.sh` generates into `build/env`. The driver can be fully rebuilt from `src/` (including the 16 `lg1xx_aco` compiler units).
 
 `bash build/recipes/dev-env/setup.sh` builds the C reference environment on Ubuntu 26.04. `bash docs/verify.sh` runs the gates.
 

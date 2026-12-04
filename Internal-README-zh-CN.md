@@ -1,5 +1,7 @@
 # LG110 / 7A2000 —— 全开源驱动（LG110-dev）
 
+> **历史快照**：本页保存内部全树当时的说明，其中的命令与路径（如 `bash verify.sh`、`SKIP_MANIFEST=1`、`manifests/MANIFEST.sha256`）已不适用于当前仓库。当前用法见 [首页](Home-zh-CN) 与 `docs/verify.sh`。
+
 > 目标：在 **6.6.52** 上，用「开源内核 `gsgpu` + 开源用户态 Mesa `lg1xx` + 自研 `lg1xx_aco` 编译器」
 > 把画面正确画出来，且每一步可复算。**唯一保留的闭源件 = CP 固件 `lg100_cp.bin`。**
 > 工作都交给子代理，不轮询字代理，不执行需要等待的bash命令，保持随时能和用户对话。
