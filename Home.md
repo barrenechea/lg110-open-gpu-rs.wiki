@@ -3,7 +3,7 @@ English | [简体中文](Home-zh-CN)
 # lg110-open-gpu: open-source GPU driver stack for the Loongson 7A2000 (LG110)
 
 > Drive the LG110 GPU of the Loongson 7A2000 with "open-source kernel `gsgpu` + open-source userspace Mesa `lg1xx` + in-house `lg1xx_aco` instruction compiler", replacing the vendor's closed-source LoongGPU driver.
-> **The only closed-source part kept in the whole stack = the CP firmware `lg100_cp.bin` (41.6KB)**. Its license explicitly allows unmodified redistribution (see [Firmware and licensing](#firmware-and-licensing)).
+> **The only closed-source part kept in the whole stack = the CP firmware `lg100_cp.bin` (41.6KB)**, shipped inside Loongson's unmodified firmware package. Its license allows unmodified redistribution on Linux (see [Firmware and licensing](#firmware-and-licensing)).
 
 The code lives in the [lg110-open-gpu repository](https://github.com/barrenechea/lg110-open-gpu). This wiki holds the project's narrative documents.
 
@@ -86,13 +86,16 @@ The repository layout table is in the [repository README](https://github.com/bar
 
 **[`firmware/lg100_cp.bin`](https://github.com/barrenechea/lg110-open-gpu/tree/main/firmware)**
 - sha256 `026f8de8bf47e8d539b0e2b30b01186961c6d4cc24a49e264f240f61a003031a` (in-service version from the distribution package `firmware-loongson-graphics 1.0.2-lnd25.1`, 41,600 bytes, **not modified in any way**)
-- Install path: `/lib/firmware/loongson/lg100_cp.bin`
+- Install path: `/lib/firmware/loongson/lg100_cp.bin`, the name the open `gsgpu` driver requests ([`gsgpu_cp.c`](https://github.com/barrenechea/lg110-open-gpu/blob/main/src/kernel/tree-stride2/gsgpu_cp.c)). Loongson's package installs it as `/lib/firmware/loonggpu/lg100_cp.bin` for the closed driver.
+- Source: Loongson's `firmware-loongson-graphics_1.0.2-lnd25.1_loong64.deb` (sha256 `a04f0166df9d9849917b0281b88b90439cf64d7c2e2a5949b45ac46106253453`), mirrored by AOSC at `https://repo.aosc.io/aosc-repacks/loonggpu/` and pinned by AOSC's [build spec](https://github.com/AOSC-Dev/aosc-os-abbs/tree/stable/runtime-kernel/firmware-loongson-graphics/spec). `firmware/` holds every file of that package unmodified: `lg100_cp.bin` (byte-identical to the package's `lib/firmware/loonggpu/lg100_cp.bin`), `lg200_cp.bin` (for the `lg200` chip, which the open driver does not load), the licence and the Debian changelog. Gate G1 pins each file.
 
-**Basis for redistribution** ([`firmware/LOONGGPU-firmware-EULA.txt`](https://github.com/barrenechea/lg110-open-gpu/blob/main/firmware/LOONGGPU-firmware-EULA.txt) §2.1.2 Linux Exception, verbatim):
+**Basis for redistribution** ([`firmware/LOONGGPU-firmware-EULA.txt`](https://github.com/barrenechea/lg110-open-gpu/blob/main/firmware/LOONGGPU-firmware-EULA.txt) is that package's `usr/share/doc/firmware-loongson-graphics/copyright`, verbatim. Its §2.1.2 Linux Exception, verbatim):
 
 > "SOFTWARE designed exclusively for use on the Linux operating systems or other operating systems
 > derived from the source code to these operating systems, **may be copied and redistributed**,
 > provided that the binary files thereof are **not modified** in any way."
+
+**Open question, `UNVERIFIED`:** §2.1.3 of the same licence says "No Separation of Components": the parts of the SOFTWARE "may not be separated ... nor otherwise used separately from the other parts". This repository ships the whole package unmodified so that no part is separated, but Loongson has not confirmed this reading. [loongson-community/discussions#77](https://github.com/loongson-community/discussions/issues/77) asks Loongson for a separate-component permission. Loongson said in January 2025 it would look into it, and no answer is recorded there.
 
 **License map for the whole repository**:
 
@@ -101,7 +104,7 @@ The repository layout table is in the [repository README](https://github.com/bar
 | Mesa lg1xx / lg1xx_aco (src/userspace) | MIT |
 | Kernel gsgpu (src/kernel, vendor/kernel-gpl) | GPL-2.0 |
 | DDX xf86-video-loongson (bridge/ddx) | Public MIT |
-| lg100_cp.bin (firmware/) | Loongson EULA (Linux Exception allows unmodified redistribution) |
+| firmware/ (lg100_cp.bin, lg200_cp.bin) | Loongson EULA (Linux Exception allows unmodified redistribution) |
 
 > This export **does not contain** any vendor closed-source userspace driver (.so) or other proprietary parts. The pre-export self-check gate (closed-source boundary H1/H2) scanned 5114 large files under src/bridge, with **0** proprietary sha hits.
 

@@ -3,7 +3,7 @@
 # lg110-open-gpu — 龙芯 7A2000 (LG110) 开源 GPU 驱动栈
 
 > 用「开源内核 `gsgpu` + 开源用户态 Mesa `lg1xx` + 自研 `lg1xx_aco` 指令编译器」驱动龙芯 7A2000 的 LG110 GPU，替代厂商闭源 LoongGPU 驱动。
-> 整个栈**唯一保留的闭源件 = CP 固件 `lg100_cp.bin`（41.6KB）**——其许可明文允许未修改再分发（见[固件与许可](#固件与许可)）。
+> 整个栈**唯一保留的闭源件 = CP 固件 `lg100_cp.bin`（41.6KB）**，随龙芯未经修改的固件包一起发布。其许可允许在 Linux 上未修改再分发（见[固件与许可](#固件与许可)）。
 
 代码位于 [lg110-open-gpu 仓库](https://github.com/barrenechea/lg110-open-gpu)。本 Wiki 收录项目的说明文档。
 
@@ -84,13 +84,16 @@
 
 **[`firmware/lg100_cp.bin`](https://github.com/barrenechea/lg110-open-gpu/tree/main/firmware)**
 - sha256 `026f8de8bf47e8d539b0e2b30b01186961c6d4cc24a49e264f240f61a003031a`（发行版 `firmware-loongson-graphics 1.0.2-lnd25.1` 在役版，41,600 字节，**未做任何修改**）
-- 安装路径：`/lib/firmware/loongson/lg100_cp.bin`
+- 安装路径：`/lib/firmware/loongson/lg100_cp.bin`，即开源 `gsgpu` 驱动请求的名字（[`gsgpu_cp.c`](https://github.com/barrenechea/lg110-open-gpu/blob/main/src/kernel/tree-stride2/gsgpu_cp.c)）。龙芯的软件包为闭源驱动把它装在 `/lib/firmware/loonggpu/lg100_cp.bin`。
+- 来源：龙芯的 `firmware-loongson-graphics_1.0.2-lnd25.1_loong64.deb`（sha256 `a04f0166df9d9849917b0281b88b90439cf64d7c2e2a5949b45ac46106253453`），由 AOSC 镜像于 `https://repo.aosc.io/aosc-repacks/loonggpu/`，并由 AOSC 的[构建配方](https://github.com/AOSC-Dev/aosc-os-abbs/tree/stable/runtime-kernel/firmware-loongson-graphics/spec)固定。`firmware/` 原样收录该包的全部文件：`lg100_cp.bin`（与包内 `lib/firmware/loonggpu/lg100_cp.bin` 逐字节相同）、`lg200_cp.bin`（供 `lg200` 芯片使用，开源驱动不加载）、许可文本与 Debian 变更日志。门 G1 固定每个文件。
 
-**再分发依据**（[`firmware/LOONGGPU-firmware-EULA.txt`](https://github.com/barrenechea/lg110-open-gpu/blob/main/firmware/LOONGGPU-firmware-EULA.txt) §2.1.2 Linux Exception，逐字）：
+**再分发依据**（[`firmware/LOONGGPU-firmware-EULA.txt`](https://github.com/barrenechea/lg110-open-gpu/blob/main/firmware/LOONGGPU-firmware-EULA.txt) 即该包的 `usr/share/doc/firmware-loongson-graphics/copyright` 原文。其 §2.1.2 Linux Exception，逐字）：
 
 > "SOFTWARE designed exclusively for use on the Linux operating systems or other operating systems
 > derived from the source code to these operating systems, **may be copied and redistributed**,
 > provided that the binary files thereof are **not modified** in any way."
+
+**未决问题，`UNVERIFIED`：** 同一许可的 §2.1.3 规定「No Separation of Components」：SOFTWARE 的组成部分 "may not be separated ... nor otherwise used separately from the other parts"。本仓原样发布整个软件包，以免拆分组成部分，但龙芯尚未确认这一理解。[loongson-community/discussions#77](https://github.com/loongson-community/discussions/issues/77) 已向龙芯申请单独组件许可。龙芯于 2025 年 1 月表示会研究，该讨论中尚无答复记录。
 
 **全仓许可地图**：
 
@@ -99,7 +102,7 @@
 | Mesa lg1xx / lg1xx_aco（src/userspace） | MIT |
 | 内核 gsgpu（src/kernel, vendor/kernel-gpl） | GPL-2.0 |
 | DDX xf86-video-loongson（bridge/ddx） | 公共 MIT |
-| lg100_cp.bin（firmware/） | Loongson EULA（Linux Exception 允许未修改再分发） |
+| firmware/（lg100_cp.bin、lg200_cp.bin） | Loongson EULA（Linux Exception 允许未修改再分发） |
 
 > 本导出**不含**任何厂商闭源用户态驱动（.so）与其余专有件；导出前自检门（闭源边界 H1/H2）对 src/bridge 下 5114 个大文件扫描，专有 sha 命中 **0**。
 
