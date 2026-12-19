@@ -5,7 +5,7 @@ English | [简体中文](Home-zh-CN)
 > Drive the LG110 GPU of the Loongson 7A2000 with "open-source kernel `gsgpu` + open-source userspace Mesa `lg1xx` + in-house `lg1xx_aco` instruction compiler", replacing the vendor's closed-source LoongGPU driver.
 > **The only closed-source part kept in the whole stack = the CP firmware `lg100_cp.bin` (41.6KB)**, shipped with every data file of Loongson's firmware package, byte for byte. Its license allows unmodified redistribution on Linux (see [Firmware and licensing](#firmware-and-licensing)).
 
-The code lives in the [lg110-open-gpu repository](https://github.com/barrenechea/lg110-open-gpu). This wiki holds the project's narrative documents.
+The code lives in the [lg110-open-gpu-rs repository](https://github.com/barrenechea/lg110-open-gpu-rs). This wiki holds the project's narrative documents.
 
 ## Pages
 
@@ -17,6 +17,7 @@ The code lives in the [lg110-open-gpu repository](https://github.com/barrenechea
 - [glmark2 hardware run (中文)](glmark2-Hardware-Run-zh-CN)
 - [Internal task board (中文)](Internal-Board-zh-CN)
 - [Internal workspace README (中文)](Internal-README-zh-CN)
+- [Wiki conventions](Wiki-Conventions): page naming, links and language sync for this wiki
 
 Pages marked (中文) are in Chinese only for now.
 
@@ -63,7 +64,8 @@ The project's first discipline is **reproducibility**: every conclusion must giv
  Mesa lg1xx (Gallium driver, src/userspace/mesa-lg1xx)    ← open source, MIT
    + lg1xx_aco instruction compiler (in-house backend)    ← open source
    ▼
- libdrm-gsgpu (bridge/libdrm-gsgpu)                       ← open source
+ winsys_shim_rs.c → lg1xx-capi → lg1xx-winsys (Rust)
+   │  DRM ioctls
    ▼
  Kernel gsgpu (src/kernel, GPL-2.0)                       ← open source
    ▼
@@ -72,24 +74,24 @@ The project's first discipline is **reproducibility**: every conclusion must giv
  CP firmware lg100_cp.bin (firmware/)                     ← Loongson binary, license allows verbatim redistribution
 ```
 
-Companion parts: DDX `xf86-video-loongson` ([`bridge/ddx`](https://github.com/barrenechea/lg110-open-gpu/tree/main/bridge/ddx), public MIT), libdrm-gsgpu glue ([`bridge/libdrm-gsgpu`](https://github.com/barrenechea/lg110-open-gpu/tree/main/bridge/libdrm-gsgpu)), and [`demos/GLSHIM.c`](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/GLSHIM.c), which puts any X11-EGL application onto the hardware.
+Companion parts: DDX `xf86-video-loongson` ([`bridge/ddx`](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/bridge/ddx), public MIT), libdrm-gsgpu glue ([`bridge/libdrm-gsgpu`](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/bridge/libdrm-gsgpu)), and [`demos/GLSHIM.c`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/GLSHIM.c), which puts any X11-EGL application onto the hardware.
 
-The repository layout table is in the [repository README](https://github.com/barrenechea/lg110-open-gpu#repository-layout).
+The repository layout table is in the [repository README](https://github.com/barrenechea/lg110-open-gpu-rs#repository-layout).
 
 ## Quick start: demos/
 
 - **`GLSHIM.c`**: the universal key. It puts **any** EGL application that links only X11 (such as the distribution's own glmark2) onto LG110 hardware rendering in place, and writes the result back into the X window so it is visible to the eye. Built-in `XVERIFY` same-frame byte check. See [Demos](Demos) for usage.
 - **`CORNER.c`**: Y-mirror source discriminator: default FB vs FBO two-arm corner probe.
-- **[`images/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/demos/images)**: `S4-defaultFB-y-mirror.png` vs `S4c-FBO-correct.png` (two paths of the same harness side by side), `sent-to-X-*.png` (actual hardware output), `window-capture-live.png`.
+- **[`images/`](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/demos/images)**: `S4-defaultFB-y-mirror.png` vs `S4c-FBO-correct.png` (two paths of the same harness side by side), `sent-to-X-*.png` (actual hardware output), `window-capture-live.png`.
 
 ## Firmware and licensing
 
-**[`firmware/lg100_cp.bin`](https://github.com/barrenechea/lg110-open-gpu/tree/main/firmware)**
+**[`firmware/lg100_cp.bin`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/firmware/lg100_cp.bin)**
 - sha256 `026f8de8bf47e8d539b0e2b30b01186961c6d4cc24a49e264f240f61a003031a` (in-service version from the distribution package `firmware-loongson-graphics 1.0.2-lnd25.1`, 41,600 bytes, **not modified in any way**)
-- Install path: `/lib/firmware/loongson/lg100_cp.bin`, the name the open `gsgpu` driver requests ([`gsgpu_cp.c`](https://github.com/barrenechea/lg110-open-gpu/blob/main/src/kernel/tree-stride2/gsgpu_cp.c)). Loongson's package installs it as `/lib/firmware/loonggpu/lg100_cp.bin` for the closed driver.
+- Install path: `/lib/firmware/loongson/lg100_cp.bin`, the name the open `gsgpu` driver requests ([`gsgpu_cp.c`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/src/kernel/tree-stride2/gsgpu_cp.c)). Loongson's package installs it as `/lib/firmware/loonggpu/lg100_cp.bin` for the closed driver.
 - Source: Loongson's `firmware-loongson-graphics_1.0.2-lnd25.1_loong64.deb` (sha256 `a04f0166df9d9849917b0281b88b90439cf64d7c2e2a5949b45ac46106253453`), mirrored by AOSC at `https://repo.aosc.io/aosc-repacks/loonggpu/` and pinned by AOSC's [build spec](https://github.com/AOSC-Dev/aosc-os-abbs/tree/stable/runtime-kernel/firmware-loongson-graphics/spec). `firmware/` holds every data file of that package byte for byte, flattened into one folder: `lg100_cp.bin` (byte-identical to the package's `lib/firmware/loonggpu/lg100_cp.bin`), `lg200_cp.bin` (for the `lg200` chip, which the open driver does not load), the licence (the package's `copyright` file, renamed) and the Debian changelog. The package's control files (`control`, `md5sums`, `postinst`) are not shipped. Gate G1 pins each file in the working tree and the git index.
 
-**Basis for redistribution** ([`firmware/LOONGGPU-firmware-EULA.txt`](https://github.com/barrenechea/lg110-open-gpu/blob/main/firmware/LOONGGPU-firmware-EULA.txt) is that package's `usr/share/doc/firmware-loongson-graphics/copyright`, verbatim. Its §2.1.2 Linux Exception, verbatim):
+**Basis for redistribution** ([`firmware/LOONGGPU-firmware-EULA.txt`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/firmware/LOONGGPU-firmware-EULA.txt) is that package's `usr/share/doc/firmware-loongson-graphics/copyright`, verbatim. Its §2.1.2 Linux Exception, verbatim):
 
 > "SOFTWARE designed exclusively for use on the Linux operating systems or other operating systems
 > derived from the source code to these operating systems, **may be copied and redistributed**,
@@ -97,7 +99,7 @@ The repository layout table is in the [repository README](https://github.com/bar
 
 **Open question, `UNVERIFIED`:** §2.1.3 of the same licence says "No Separation of Components": the parts of the SOFTWARE "may not be separated ... nor otherwise used separately from the other parts". This repository ships every data file of the package so that no part is separated, but Loongson has not confirmed this reading. [loongson-community/discussions#77](https://github.com/loongson-community/discussions/issues/77) asks Loongson for a separate-component permission. Loongson said in January 2025 it would look into it, and no answer is recorded there.
 
-The license map for the whole repository is the [License section of the README](https://github.com/barrenechea/lg110-open-gpu#license).
+The license map for the whole repository is the [License section of the README](https://github.com/barrenechea/lg110-open-gpu-rs#license).
 
 > This export **does not contain** any vendor closed-source userspace driver (.so) or other proprietary parts. The pre-export self-check gate (closed-source boundary H1/H2) scanned 5114 large files under src/bridge, with **0** proprietary sha hits.
 
@@ -119,13 +121,17 @@ The license map for the whole repository is the [License section of the README](
 1. **Every conclusion = command + sha256**: assertions that cannot be reproduced do not go into conclusions.
 2. **UNVERIFIED labeling system**: if it cannot be explained, write UNVERIFIED and do not pass it off as settled.
 3. **Controlled experiments first**: FBO vs default FB (same harness, two arms), lg1xx vs softpipe (same machine, same size), bytes sent vs window display (XVERIFY).
-4. The original text of the internal full tree's discipline is in [`docs/RULES.md`](https://github.com/barrenechea/lg110-open-gpu/blob/main/docs/RULES.md).
+4. The original text of the internal full tree's discipline is in [`docs/RULES.md`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/docs/RULES.md).
 
 ## Build
 
-[`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) contains build recipes and a command archive. A full build needs a LoongArch sysroot and a cross toolchain, which `build/recipes/dev-env/setup.sh` generates into `build/env`. The driver can be fully rebuilt from `src/` (including the 16 `lg1xx_aco` compiler units) and the Rust crates in `rust/crates/`.
+The [development setup](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/build/recipes/dev-env/setup.sh) prepares the LoongArch cross toolchain and sysroot in `build/env/`. It builds Mesa and libdrm in `build/trees/`. Gallium uses the C++ `lg1xx_aco` compiler and calls the Rust winsys through a C shim for buffer management and command submission.
 
-The commands and their prerequisites are in the [Build and verify section of the README](https://github.com/barrenechea/lg110-open-gpu#build-and-verify).
+The commands and their prerequisites are in the [Build and verify section of the README](https://github.com/barrenechea/lg110-open-gpu-rs#build-and-verify).
+
+The [push workflow](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/.github/workflows/ci.yml) runs the repository checks, Rust CI and both Mesa Rust probes. For A2 and H3, the [verification script](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/build/recipes/ci/verify.sh) fetches the reference libraries after the driver build.
+
+Under LoongArch QEMU, the CORNER test in [`winsys-difftest`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/rust/README.md#commands) runs only the offscreen framebuffer clears from case B with both the C and Rust winsys implementations. It compares command streams and CPU-backed buffers with GPU submission disabled. Checking the rendered pixels still requires [the hardware demo](Demos).
 
 ## Export scope statement
 

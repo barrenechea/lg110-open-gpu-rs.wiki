@@ -3,7 +3,7 @@
 # KNOWN-ISSUES — LG110/7A2000 开源栈当前已知缺陷
 
 > 时点：2026-09-15 导出。所有结论 = 命令 + sha256；标 `UNVERIFIED` = 尚未定案。
-> 证据文件在 [`demos/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/demos)（代码仓库）或内部证据库（未导出，sha 在此留档）。
+> 证据文件在 [`demos/`](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/demos)（代码仓库）或内部证据库（未导出，sha 在此留档）。
 > 测试环境：LG110/7A2000，内核 6.6.52，Mesa 26.3.0-devel git-86158b8c74，X 为 llvmpipe 桌面。
 
 ## 总表

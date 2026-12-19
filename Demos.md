@@ -2,7 +2,7 @@ English | [简体中文](Demos-zh-CN)
 
 # demos/: real-hardware verification tools and demos
 
-Three self-contained C files in [`demos/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/demos) (zero dependency on the source tree, plain gcc compiles them) + evidence images. All verified by real-hardware runs on 2026-09-15.
+Three self-contained C files in [`demos/`](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/demos) (zero dependency on the source tree, plain gcc compiles them) + evidence images. All verified by real-hardware runs on 2026-09-15.
 
 ## Why a workaround is needed (background)
 
@@ -14,7 +14,7 @@ MESA-EGL: warning: DRI3 error: Could not get DRI3 device
 
 ). This is not an environment variable problem. It is the hard boundary of X having no DRI3. LG110 hardware is only reachable through the **EGL surfaceless/device platform**. All three tools use the surfaceless path.
 
-## [GLSHIM.c](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/GLSHIM.c): put off-the-shelf X11-EGL applications onto the GPU (the universal key)
+## [GLSHIM.c](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/GLSHIM.c): put off-the-shelf X11-EGL applications onto the GPU (the universal key)
 
 **Purpose**: make distribution binaries such as glmark2-es2 (without recompiling) render in place on LG110 hardware, and copy the image back into the X window so it is visible to the eye.
 
@@ -66,7 +66,7 @@ FPS: 186 / 206 / 127 … (softpipe on the same machine 36/22/19, about 5–6×)
 
 The known image defects (Y mirror / black bands / textures) belong to the driver layer, see [Known Issues](Known-Issues).
 
-## [CORNER.c](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/CORNER.c): Y-mirror source discriminator
+## [CORNER.c](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/CORNER.c): Y-mirror source discriminator
 
 **Purpose**: determine in one run which layer the y mirror happens in. Two-arm design:
 
@@ -83,19 +83,19 @@ B GL(0,0)=(200,50,50)   ← FBO correct
 
 ⇒ The mirror is in the coordinate transform layer of the default FB surface (R3 form). The generic readPixels layer is not at fault (the FBO itself is correct).
 
-## [SHOW.c](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/SHOW.c): minimal visible copy client (first-version demo)
+## [SHOW.c](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/SHOW.c): minimal visible copy client (first-version demo)
 
 Does not depend on glmark2: renders two markers "bottom half red / top half blue" surfaceless → reads back the whole frame → opens an X11 window and does `XPutImage`. Used to reproduce the chain minimally. Note: because of KI-1, early real runs showing the whole window in a single color / blank are an expected defect.
 
-## [images/](https://github.com/barrenechea/lg110-open-gpu/tree/main/demos/images)
+## [images/](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/demos/images)
 
 | Image | Description |
 |---|---|
-| [`S4-defaultFB-y-mirror.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/S4-defaultFB-y-mirror.png) | 800×800 default FB: the red block requested at the bottom actually appears at the top (Y-mirror criterion image) |
-| [`S4c-FBO-correct.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/S4c-FBO-correct.png) | FBO control from the same harness: fully correct (GREEN) |
-| [`sent-to-X-build-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/sent-to-X-build-scene.png) | glmark2 [build] (horse) scene: actual GPU output (black bands + upside-down model visible) |
-| [`sent-to-X-texture-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/sent-to-X-texture-scene.png) | [texture] (crate) scene: actual GPU output |
-| [`window-capture-live.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/window-capture-live.png) | Live frame capture of the X window |
+| [`S4-defaultFB-y-mirror.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/S4-defaultFB-y-mirror.png) | 800×800 default FB: the red block requested at the bottom actually appears at the top (Y-mirror criterion image) |
+| [`S4c-FBO-correct.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/S4c-FBO-correct.png) | FBO control from the same harness: fully correct (GREEN) |
+| [`sent-to-X-build-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/sent-to-X-build-scene.png) | glmark2 [build] (horse) scene: actual GPU output (black bands + upside-down model visible) |
+| [`sent-to-X-texture-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/sent-to-X-texture-scene.png) | [texture] (crate) scene: actual GPU output |
+| [`window-capture-live.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/window-capture-live.png) | Live frame capture of the X window |
 
 `sent-to-X-*` are the "raw bytes before being sent to X" written to disk by GLSHIM `GLSHIM_DUMP`: the black bands / upside-down image already exist at the GPU output and have nothing to do with X (further supported by XVERIFY 147/147).
 

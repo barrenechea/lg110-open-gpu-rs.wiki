@@ -9,6 +9,7 @@
 - [glmark2 hardware run (中文)](glmark2-Hardware-Run-zh-CN)
 - [Internal task board (中文)](Internal-Board-zh-CN)
 - [Internal workspace README (中文)](Internal-README-zh-CN)
+- [Wiki conventions](Wiki-Conventions)
 
 **简体中文**
 
@@ -21,3 +22,4 @@
 - [glmark2 真机运行](glmark2-Hardware-Run-zh-CN)
 - [内部任务板](Internal-Board-zh-CN)
 - [内部工作区 README](Internal-README-zh-CN)
+- [Wiki 约定](Wiki-Conventions-zh-CN)

@@ -18,8 +18,8 @@
 | 文件 | 内容 |
 |---|---|
 | [桌面 X 照跑清单](Desktop-X-Playbook-zh-CN) | **可照跑清单**：DDX 选择 + 最小 `xorg.conf.d` + 闭源 DDX 逐条排除论证 + 有序启停（S0–S5，逐步判据/停手点/禁止项）+ DRI3/PRIME 十条验收（含假绿识别）+ 两条拓扑 A/B + 一页纸命令序列 |
-| [`acceptance.sh`](https://github.com/barrenechea/lg110-open-gpu/blob/main/bridge/ddx/playbook/acceptance.sh) | **验收闸**：`--preflight`（能力探测）/`--verify --topology A\|B` /`--all`/`--selftest`；幂等、只读、零节点写入；ssh **一律 `-F /dev/null`**；产物 `accept/<UTC>/{raw/**,REPORT.md,VERDICT.txt}` |
-| [`stub-node.sh`](https://github.com/barrenechea/lg110-open-gpu/blob/main/bridge/ddx/playbook/stub-node.sh) | `acceptance.sh --selftest` 用的离线假节点（与 `desktop-route-a/stub-node.sh` 同件，逐字节相同 sha `7c17b201…`） |
+| [`acceptance.sh`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/bridge/ddx/playbook/acceptance.sh) | **验收闸**：`--preflight`（能力探测）/`--verify --topology A\|B` /`--all`/`--selftest`；幂等、只读、零节点写入；ssh **一律 `-F /dev/null`**；产物 `accept/<UTC>/{raw/**,REPORT.md,VERDICT.txt}` |
+| [`stub-node.sh`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/bridge/ddx/playbook/stub-node.sh) | `acceptance.sh --selftest` 用的离线假节点（与 `desktop-route-a/stub-node.sh` 同件，逐字节相同 sha `7c17b201…`） |
 | `SELFTEST-OUTPUT-acceptance.txt` | 自证原文（`bash -n` ×2 + 11 项断言） |
 | `RESULT.md`（本件） | 交付说明 + 自证 + 结论 + 未判定清单 |
 

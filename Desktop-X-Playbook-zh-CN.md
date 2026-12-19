@@ -6,7 +6,7 @@
 > 未改 `refs/**`、未改 `dispatch.md`、未 push。执行者是 **D2**。
 > **路线 C 定义**（L0）：**上游/开源 `lsdc`（DC）做显示 + 开源 `gsgpu` 做 3D + 我方 Mesa**，
 > 靠 **DRI3/PRIME + tiling/stride/metadata** 接起来。
-> **验收闸**：[`bridge/ddx/playbook/acceptance.sh`](https://github.com/barrenechea/lg110-open-gpu/blob/main/bridge/ddx/playbook/acceptance.sh)（`--selftest` 已全绿，`SELFTEST-OUTPUT-*.txt`）。
+> **验收闸**：[`bridge/ddx/playbook/acceptance.sh`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/bridge/ddx/playbook/acceptance.sh)（`--selftest` 已全绿，`SELFTEST-OUTPUT-*.txt`）。
 
 **本件的证据边界（先说清）**：所有 `file:line` 均指工作区内**已存在**的文件；
 `runs/scratch/desktop-route-a/evidence/**.txt` 是**本席上一单已落盘的节点只读实测原文**（离线可读，本轮未再 ssh）。

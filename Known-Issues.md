@@ -3,7 +3,7 @@ English | [简体中文](Known-Issues-zh-CN)
 # KNOWN-ISSUES: current known defects of the LG110/7A2000 open-source stack
 
 > As of: 2026-09-15 export. Every conclusion = command + sha256. Marked `UNVERIFIED` = not yet settled.
-> Evidence files are in [`demos/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/demos) (code repo) or in the internal evidence store (not exported, sha recorded here).
+> Evidence files are in [`demos/`](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/demos) (code repo) or in the internal evidence store (not exported, sha recorded here).
 > Test environment: LG110/7A2000, kernel 6.6.52, Mesa 26.3.0-devel git-86158b8c74, X is an llvmpipe desktop.
 
 ## Overview
@@ -26,7 +26,7 @@ English | [简体中文](Known-Issues-zh-CN)
 
 **Machine criteria (three independent)**:
 1. **S4** (default FB 800×800): request a red rectangle GL(100,100)-(299,299). The PPM gives dy=+400, dx=0 → a pure mirror about the vertical center (y=400). With the same readback convention, **S4c (FBO 256×256) is GREEN with no mirroring** → rules out the readback/flip convention layer.
-2. **CORNER** (two-arm corner probe, [`demos/CORNER.c`](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/CORNER.c), bin sha `588c7bac…`): default FB `GL(0,0)=blue` (expected red), `GL(0,799)=red` (expected blue), exactly inverted. The FBO arm is correct → the mirroring is in **the coordinate transform layer of the default FB surface**, and is unrelated to the generic readPixels layer.
+2. **CORNER** (two-arm corner probe, [`demos/CORNER.c`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/CORNER.c), bin sha `588c7bac…`): default FB `GL(0,0)=blue` (expected red), `GL(0,799)=red` (expected blue), exactly inverted. The FBO arm is correct → the mirroring is in **the coordinate transform layer of the default FB surface**, and is unrelated to the generic readPixels layer.
 3. **GLSHIM user observation** (real GL workload): the horse is upside down. The write-back flip chain is self-proven correct (GL→X is flipped once and XVERIFY is fully identical).
 
 **Attribution**: when the GPU writes the default FB, GL→physical Y is inverted about h/2. FBOs have no such inversion. Code-level localization (which slot/bit) was not completed at wrap-up.

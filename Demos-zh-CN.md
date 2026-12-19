@@ -2,7 +2,7 @@
 
 # demos/ — 真机验证工具与演示
 
-[`demos/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/demos) 中的三个自包含 C 文件（零依赖源码树，普通 gcc 即可编译）+ 证据图像。全部经过 2026-09-15 真机跑验证。
+[`demos/`](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/demos) 中的三个自包含 C 文件（零依赖源码树，普通 gcc 即可编译）+ 证据图像。全部经过 2026-09-15 真机跑验证。
 
 ## 为什么需要绕行（背景）
 
@@ -14,7 +14,7 @@ MESA-EGL: warning: DRI3 error: Could not get DRI3 device
 
 ）——这不是环境变量问题，是 X 侧无 DRI3 的硬边界。LG110 硬件只有 **EGL surfaceless/device 平台**可达。三个工具都走 surfaceless 通道。
 
-## [GLSHIM.c](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/GLSHIM.c) — 把现成 X11-EGL 应用架上 GPU（通用钥匙）
+## [GLSHIM.c](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/GLSHIM.c) — 把现成 X11-EGL 应用架上 GPU（通用钥匙）
 
 **目的**：发行版自带的 glmark2-es2 等二进制（不重新编译）原地用 LG110 硬件渲染，并把画面回填到 X 窗口肉眼可见。
 
@@ -66,7 +66,7 @@ FPS: 186 / 206 / 127 …（softpipe 同机 36/22/19，约 5–6×）
 
 已知的画面缺陷（Y 镜像/黑带/纹理）属驱动层，见[已知问题](Known-Issues-zh-CN)。
 
-## [CORNER.c](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/CORNER.c) — Y 镜像来源判别器
+## [CORNER.c](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/CORNER.c) — Y 镜像来源判别器
 
 **目的**：一次运行判定 y 镜像发生在哪一层。双臂设计：
 
@@ -83,19 +83,19 @@ B GL(0,0)=(200,50,50)   ← FBO 正确
 
 ⇒ 镜像在默认 FB surface 的坐标变换层（R3 形态），readPixels 通用层无责（FBO 自身正确）。
 
-## [SHOW.c](https://github.com/barrenechea/lg110-open-gpu/blob/main/demos/SHOW.c) — 最小可见搬运客户端（第一版演示）
+## [SHOW.c](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/demos/SHOW.c) — 最小可见搬运客户端（第一版演示）
 
 不依赖 glmark2：surfaceless 渲「下半红/上半蓝」两标 → 整幅回读 → X11 开窗 `XPutImage`。用于最小复现链路。注意：因 KI-1，早期真跑显示全窗单色/空白属预期缺陷。
 
-## [images/](https://github.com/barrenechea/lg110-open-gpu/tree/main/demos/images)
+## [images/](https://github.com/barrenechea/lg110-open-gpu-rs/tree/main/demos/images)
 
 | 图 | 说明 |
 |---|---|
-| [`S4-defaultFB-y-mirror.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/S4-defaultFB-y-mirror.png) | 800×800 默认 FB：请求红块在下，实际出现在上（Y 镜像判据图） |
-| [`S4c-FBO-correct.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/S4c-FBO-correct.png) | 同 harness 的 FBO 对照：完全正确（GREEN） |
-| [`sent-to-X-build-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/sent-to-X-build-scene.png) | glmark2 [build]（马）场景：GPU 实际产出（黑带 + 倒立模型可见） |
-| [`sent-to-X-texture-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/sent-to-X-texture-scene.png) | [texture]（板条箱）场景：GPU 实际产出 |
-| [`window-capture-live.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu/main/demos/images/window-capture-live.png) | X 窗口活动抓帧 |
+| [`S4-defaultFB-y-mirror.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/S4-defaultFB-y-mirror.png) | 800×800 默认 FB：请求红块在下，实际出现在上（Y 镜像判据图） |
+| [`S4c-FBO-correct.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/S4c-FBO-correct.png) | 同 harness 的 FBO 对照：完全正确（GREEN） |
+| [`sent-to-X-build-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/sent-to-X-build-scene.png) | glmark2 [build]（马）场景：GPU 实际产出（黑带 + 倒立模型可见） |
+| [`sent-to-X-texture-scene.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/sent-to-X-texture-scene.png) | [texture]（板条箱）场景：GPU 实际产出 |
+| [`window-capture-live.png`](https://raw.githubusercontent.com/barrenechea/lg110-open-gpu-rs/main/demos/images/window-capture-live.png) | X 窗口活动抓帧 |
 
 `sent-to-X-*` 即 GLSHIM `GLSHIM_DUMP` 落盘的「发往 X 前的原字节」——黑带/倒立在 GPU 输出端就已存在，与 X 无关（另有 XVERIFY 147/147 佐证）。
 

@@ -18,8 +18,8 @@ English | [简体中文](DDX-Route-A-Result-zh-CN)
 | File | Contents |
 |---|---|
 | [Desktop X playbook (中文)](Desktop-X-Playbook-zh-CN) | **Ready-to-run checklist**: DDX choice + minimal `xorg.conf.d` + point-by-point exclusion argument for the closed-source DDX + ordered stop/start (S0–S5, per-step criteria/stop points/prohibited items) + ten DRI3/PRIME acceptance checks (including false-green detection) + two topologies A/B + a one-page command sequence |
-| [`acceptance.sh`](https://github.com/barrenechea/lg110-open-gpu/blob/main/bridge/ddx/playbook/acceptance.sh) | **Acceptance gate**: `--preflight` (capability probing) / `--verify --topology A\|B` / `--all` / `--selftest`. Idempotent, read-only, zero node writes. ssh **always `-F /dev/null`**. Output `accept/<UTC>/{raw/**,REPORT.md,VERDICT.txt}` |
-| [`stub-node.sh`](https://github.com/barrenechea/lg110-open-gpu/blob/main/bridge/ddx/playbook/stub-node.sh) | Offline fake node used by `acceptance.sh --selftest` (same file as `desktop-route-a/stub-node.sh`, byte-identical, sha `7c17b201…`) |
+| [`acceptance.sh`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/bridge/ddx/playbook/acceptance.sh) | **Acceptance gate**: `--preflight` (capability probing) / `--verify --topology A\|B` / `--all` / `--selftest`. Idempotent, read-only, zero node writes. ssh **always `-F /dev/null`**. Output `accept/<UTC>/{raw/**,REPORT.md,VERDICT.txt}` |
+| [`stub-node.sh`](https://github.com/barrenechea/lg110-open-gpu-rs/blob/main/bridge/ddx/playbook/stub-node.sh) | Offline fake node used by `acceptance.sh --selftest` (same file as `desktop-route-a/stub-node.sh`, byte-identical, sha `7c17b201…`) |
 | `SELFTEST-OUTPUT-acceptance.txt` | Self-proof original output (`bash -n` ×2 + 11 assertions) |
 | `RESULT.md` (this file) | Delivery notes + self-proof + conclusions + undetermined list |
 
