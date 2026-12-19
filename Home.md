@@ -123,7 +123,7 @@ The license map for the whole repository is the [License section of the README](
 
 ## Build
 
-[`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) contains build recipes and a command archive. A full build needs a LoongArch sysroot and a cross toolchain, which `build/recipes/dev-env/setup.sh` generates into `build/env`. The driver can be fully rebuilt from `src/` (including the 16 `lg1xx_aco` compiler units).
+[`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) contains build recipes and a command archive. A full build needs a LoongArch sysroot and a cross toolchain, which `build/recipes/dev-env/setup.sh` generates into `build/env`. The driver can be fully rebuilt from `src/` (including the 16 `lg1xx_aco` compiler units) and the Rust crates in `rust/crates/`.
 
 The commands and their prerequisites are in the [Build and verify section of the README](https://github.com/barrenechea/lg110-open-gpu#build-and-verify).
 

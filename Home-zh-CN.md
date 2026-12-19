@@ -121,7 +121,7 @@
 
 ## 构建
 
-[`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) 含编译配方与命令存档。完整构建需要 LoongArch sysroot 与交叉工具链，由 `build/recipes/dev-env/setup.sh` 生成到 `build/env`。从 `src/` 可完整重建驱动（含 `lg1xx_aco` 编译器单元 16 个）。
+[`build/recipes/`](https://github.com/barrenechea/lg110-open-gpu/tree/main/build/recipes) 含编译配方与命令存档。完整构建需要 LoongArch sysroot 与交叉工具链，由 `build/recipes/dev-env/setup.sh` 生成到 `build/env`。从 `src/` 与 `rust/crates/` 中的 Rust crate 可完整重建驱动（含 `lg1xx_aco` 编译器单元 16 个）。
 
 命令及其前提条件见仓库 [README 的 Build and verify 一节](https://github.com/barrenechea/lg110-open-gpu#build-and-verify)（英文）。
 
